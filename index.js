@@ -20,12 +20,12 @@ app.use(express.static(path.join(__dirname, 'public')));
 
 // Sample posts
 let posts = [
-    { id: uuidv4(), username: 'hardik_pandya', title: 'i love coding !!' },
-    { id: uuidv4(), username: 'Ankit.jaiswal', title: 'work hard !!' },
-    { id: uuidv4(), username: 'nirajxxk', title: 'heyy buddy !!' },
-    { id: uuidv4(), username: 'its.ishwar', title: 'i got selected for my first internship !!' },
-    { id: uuidv4(), username: 'yoursSona', title: 'be positive !!' },
-    { id: uuidv4(), username: 'itsRam12.jaxx', title: 'heyy buddy !!' }
+    { id: uuidv4(), username: 'hardik_pandya', title: 'i love coding !!', description: 'Passionate developer sharing coding tips and tricks' },
+    { id: uuidv4(), username: 'Ankit.jaiswal', title: 'work hard !!', description: 'Motivation and persistence in tech career' },
+    { id: uuidv4(), username: 'nirajxxk', title: 'heyy buddy !!', description: 'Casual thoughts about development' },
+    { id: uuidv4(), username: 'its.ishwar', title: 'i got selected for my first internship !!', description: 'My journey to landing my first tech internship' },
+    { id: uuidv4(), username: 'yoursSona', title: 'be positive !!', description: 'Staying optimistic in challenging times' },
+    { id: uuidv4(), username: 'itsRam12.jaxx', title: 'heyy buddy !!', description: 'Building connections in the tech community' }
 ];
 
 // Redirect root to /posts
@@ -45,12 +45,13 @@ app.get('/posts/new', (req, res) => {
 
 // Create new post
 app.post('/posts', (req, res) => {
-    const { username, title } = req.body;
+    const { username, title, description } = req.body;
 
     posts.push({
         id: uuidv4(),
         username,
-        title
+        title,
+        description
     });
 
     res.redirect('/posts');
@@ -83,14 +84,15 @@ app.get('/posts/:id/edit', (req, res) => {
 // Update post
 app.patch('/posts/:id', (req, res) => {
     const { id } = req.params;
-    const newTitle = req.body.title;
+    const { title, description } = req.body;
     const post = posts.find(p => p.id === id);
 
     if (!post) {
         return res.send("Post not found!");
     }
 
-    post.title = newTitle;
+    post.title = title;
+    post.description = description;
     res.redirect(`/posts/${id}`);
 });
 
