@@ -26,6 +26,7 @@
         <article class="card">
           <h3 class="username">@<%= post.username %></h3>
           <h4 class="post-title"><%= post.title %></h4>
+          <p style="color: var(--muted); font-size: 14px; margin: 8px 0;"><%= post.description %></p>
           <div class="center">
             <a href="/posts/<%= post.id %>">See details</a>
             <a href="/posts/<%= post.id %>/edit">Edit</a>
